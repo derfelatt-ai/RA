@@ -3,10 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Rayen Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        .container {
+            padding: 20px;
+        }
+        footer {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+    <script>
+        function switchLanguage(lang) {
+            const elements = document.querySelectorAll('[data-lang]');
+            elements.forEach(el => {
+                const text = el.getAttribute(`data-lang-${lang}`);
+                if (text) el.textContent = text;
+            });
+        }
+    </script>
 </head>
 <body>
-    <h1>Hello, World!</h1>
-    <p>This is a sample HTML file created for demonstration purposes.</p>
+    <header>
+        <h1 data-lang data-lang-fr="Gestion Rayen" data-lang-ar="إدارة راين">Rayen Management</h1>
+        <button onclick="switchLanguage('fr')">FR</button>
+        <button onclick="switchLanguage('ar')">AR</button>
+    </header>
+    <div class="container">
+        <h2 data-lang data-lang-fr="Bienvenue à Rayen Management" data-lang-ar="مرحبا بكم في إدارة راين">Welcome to Rayen Management</h2>
+        <p data-lang data-lang-fr="Nous offrons des services de gestion" data-lang-ar="نقدم خدمات الإدارة">We offer management services</p>
+    </div>
+    <footer>
+        <p>&copy; 2026 Rayen Management</p>
+    </footer>
 </body>
 </html>
